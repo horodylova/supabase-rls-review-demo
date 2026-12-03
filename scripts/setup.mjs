@@ -40,8 +40,8 @@ await rest('guardians', [
 ]);
 
 const students = await rest('students', [
-  { family_id: rivera.id, first_name: 'Mia', last_name: 'Rivera', grade: 3 },
-  { family_id: rivera.id, first_name: 'Leo', last_name: 'Rivera', grade: 6 },
+  { family_id: rivera.id, first_name: 'Mia', last_name: 'Rivera', grade: 3, staff_notes: null },
+  { family_id: rivera.id, first_name: 'Leo', last_name: 'Rivera', grade: 6, staff_notes: null },
   { family_id: okafor.id, first_name: 'Ada', last_name: 'Okafor', grade: 4, staff_notes: 'Invented note: allergy plan on file' },
 ]);
 

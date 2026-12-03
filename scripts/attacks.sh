@@ -30,14 +30,15 @@ req() {
   local method="$1" path="$2" token="$3" body="${4:-}"
   printf '%s→ %s %s%s\n' "$CYAN" "$method" "$path" "$RESET"
   if [[ "$token" == "$ANON_KEY" ]]; then
-    printf '%s  Authorization: Bearer <anon key>%s\n' "$DIM" "$RESET"
+    printf '%s  apikey only, not signed in%s\n' "$DIM" "$RESET"
   else
     printf '%s  Authorization: Bearer <user token>%s\n' "$DIM" "$RESET"
   fi
   [[ -n "$body" ]] && printf '%s  %s%s\n' "$DIM" "$body" "$RESET"
-  local out
+  local out auth=()
+  [[ "$token" != "$ANON_KEY" ]] && auth=(-H "Authorization: Bearer $token")
   out=$(curl -s -w $'\n%{http_code}' -X "$method" "$API_URL$path" \
-    -H "apikey: $ANON_KEY" -H "Authorization: Bearer $token" \
+    -H "apikey: $ANON_KEY" "${auth[@]}" \
     -H 'Content-Type: application/json' -H 'Prefer: return=representation' \
     ${body:+-d "$body"})
   LAST_STATUS="${out##*$'\n'}"
