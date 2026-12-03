@@ -38,14 +38,14 @@ req() {
   local out auth=()
   [[ "$token" != "$ANON_KEY" ]] && auth=(-H "Authorization: Bearer $token")
   out=$(curl -s -w $'\n%{http_code}' -X "$method" "$API_URL$path" \
-    -H "apikey: $ANON_KEY" "${auth[@]}" \
+    -H "apikey: $ANON_KEY" ${auth[@]+"${auth[@]}"} \
     -H 'Content-Type: application/json' -H 'Prefer: return=representation' \
     ${body:+-d "$body"})
   LAST_STATUS="${out##*$'\n'}"
   LAST_BODY="${out%$'\n'*}"
   printf '← %s\n' "$LAST_STATUS"
   if jq -e . >/dev/null 2>&1 <<<"$LAST_BODY"; then
-    jq -C . <<<"$LAST_BODY" | head -25
+    jq -C . <<<"$LAST_BODY" | head -40
   else
     printf '%s\n' "$LAST_BODY" | head -5
   fi
