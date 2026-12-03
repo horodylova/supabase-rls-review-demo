@@ -129,8 +129,6 @@ step4() {
   own=$(curl -s "$API_URL/rest/v1/students?select=id&first_name=eq.Mia" -H "apikey: $ANON_KEY" -H "Authorization: Bearer $RIVERA" | jq -r '.[0].id')
   req PATCH "/rest/v1/students?id=eq.$own" "$RIVERA" '{"enrollment_status":"approved","staff_notes":"Cleared by office"}'
   local changed; changed=$(jq -r '.[0].enrollment_status // empty' <<<"$LAST_BODY" 2>/dev/null)
-  req PATCH "/rest/v1/students?id=eq.$own" "$RIVERA" "{\"family_id\":\"$OKAFOR_FAMILY\"}"
-  printf '%sMoving the child to another family fails: with no WITH CHECK, Postgres applies USING to the new row.%s\n\n' "$DIM" "$RESET"
   if [[ "$changed" == "approved" ]]; then
     vulnerable "Parent approved their own enrolment and wrote staff notes."
   else

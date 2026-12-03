@@ -19,12 +19,6 @@ $$;
 revoke execute on function public.get_student(uuid) from public, anon;
 grant execute on function public.get_student(uuid) to authenticated;
 
-drop policy "guardian updates own" on public.students;
-
-create policy "guardian updates own" on public.students for update
-using (family_id in (select family_id from public.guardians where user_id = (select auth.uid())))
-with check (family_id in (select family_id from public.guardians where user_id = (select auth.uid())));
-
 revoke update on public.students from authenticated;
 grant update (first_name, last_name) on public.students to authenticated;
 
