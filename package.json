@@ -6,7 +6,7 @@
     "start": "supabase start",
     "reset": "supabase db reset && node scripts/setup.mjs",
     "attack": "bash scripts/attacks.sh",
-    "fix": "supabase db query -f fixes/fix.sql",
+    "fix": "docker exec -i -e PGPASSWORD=postgres supabase_db_supabase-rls-review-demo psql -h 127.0.0.1 -U postgres -d postgres -v ON_ERROR_STOP=1 -f - < fixes/fix.sql",
     "advisors": "supabase db advisors",
     "stop": "supabase stop"
   },
