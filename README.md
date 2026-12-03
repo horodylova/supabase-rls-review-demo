@@ -4,8 +4,9 @@ Five policy flaws in a school enrolment schema, reproduced with real requests ag
 
 ## Requirements
 
-- Docker running
+- Docker Desktop, open and running
 - Node 20
+- jq (`brew install jq` on macOS)
 
 ## Run
 

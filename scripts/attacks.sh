@@ -2,7 +2,23 @@
 set -uo pipefail
 
 cd "$(dirname "$0")/.."
+
+if ! command -v jq >/dev/null 2>&1; then
+  echo "jq is not installed. On macOS: brew install jq"
+  exit 1
+fi
+
+if ! docker info >/dev/null 2>&1; then
+  echo "Docker is not running. Open Docker Desktop, wait until it says it is running, then: npm run start && npm run reset"
+  exit 1
+fi
+
 eval "$(npx supabase status -o env 2>/dev/null | grep -E '^(API_URL|ANON_KEY|SERVICE_ROLE_KEY)=')"
+
+if [[ -z "${API_URL:-}" || -z "${ANON_KEY:-}" || -z "${SERVICE_ROLE_KEY:-}" ]]; then
+  echo "Local Supabase is not running. Run: npm run start && npm run reset"
+  exit 1
+fi
 
 PASSWORD='Demo-password-2026'
 BOLD=$'\e[1m'; DIM=$'\e[2m'; RED=$'\e[31m'; GREEN=$'\e[32m'; CYAN=$'\e[36m'; RESET=$'\e[0m'
